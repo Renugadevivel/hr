@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f5f7fc;
+}
+
+.app {
+  min-height: 100vh;
+  background: #f5f7fc;
+  color: #202b46;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #151c2c;
+  color: white;
+}
+
+.dark .navbar,
+.dark .service-card,
+.dark .auth-card,
+.dark .dashboard-banner {
+  background: #222d42;
+  color: white;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background: #344057;
+  color: white;
+}
+
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 15px #0001;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  color: #5b4bdb;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #6654df;
+}
+
+.login-btn,
+.main-btn {
+  background: #6654df;
+  color: white !important;
+  padding: 11px 24px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.main-btn:hover,
+.login-btn:hover {
+  background: #4432b9;
+}
+
+.theme-btn,
+.menu-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* CAROUSEL */
+
+.carousel {
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(45%);
+}
+
+.carousel-content {
+  position: absolute;
+  top: 35%;
+  left: 10%;
+  color: white;
+  max-width: 600px;
+  animation: slideIn 1s ease;
+}
+
+.carousel-content h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.carousel-content p {
+  font-size: 18px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 25px;
+  left: 48%;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.active-dot {
+  background: #6654df;
+  width: 25px;
+  border-radius: 10px;
+}
+
+/* MOVING TEXT */
+
+.moving-text {
+  background: #6654df;
+  color: white;
+  padding: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: colorMove 5s infinite alternate;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.section h1,
+.section h2 {
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 35px;
+}
+
+.service-grid,
+.task-grid,
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.service-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px #0000000c;
+  transition: 0.4s;
+}
+
+.service-card svg {
+  color: #6654df;
+  margin-bottom: 15px;
+  transition: 0.4s;
+}
+
+.service-card:hover svg {
+  transform: rotate(15deg) scale(1.2);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px #6654df33;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+}
+
+/* ABOUT */
+
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 60px 8%;
+}
+
+.about-section div {
+  flex: 1;
+}
+
+.about-section p {
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+.about-section img {
+  width: 45%;
+  border-radius: 15px;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+}
+
+.auth-card {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 5px 30px #0001;
+  text-align: center;
+}
+
+.auth-card svg {
+  color: #6654df;
+}
+
+.auth-card h2 {
+  margin: 15px 0;
+}
+
+.auth-card p {
+  margin: 15px 0;
+}
+
+.auth-card a {
+  color: #6654df;
+  text-decoration: none;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+  border-color: #6654df;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.auth-card label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+}
+
+/* DASHBOARD */
+
+.dashboard-banner {
+  background: #6654df;
+  color: white;
+  padding: 45px;
+  margin-top: 40px;
+  border-radius: 12px;
+}
+
+.dashboard-banner h2 {
+  color: white;
+}
+
+/* TABLE */
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th {
+  background: #6654df;
+  color: white;
+}
+
+/* TASKS */
+
+.task-status {
+  display: inline-block;
+  margin-top: 15px;
+  color: #6654df;
+  font-weight: 600;
+}
+
+/* LEAVE */
+
+.leave-card {
+  margin: 30px auto;
+}
+
+.leave-card textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #202b46;
+  color: white;
+  padding: 35px;
+  text-align: center;
+  line-height: 2;
+}
+
+.footer h2 {
+  color: #a99cff;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes colorMove {
+  from {
+    background: #6654df;
+  }
+
+  to {
+    background: #30236e;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dark .nav-links {
+    background: #222d42;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .about-section {
+    flex-direction: column;
+  }
+
+  .about-section img {
+    width: 100%;
+  }
+
+  .carousel-content h1 {
+    font-size: 30px;
+  }
+
+  .carousel {
+    height: 350px;
+  }
+}
